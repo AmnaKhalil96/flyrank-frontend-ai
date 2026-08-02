@@ -11,7 +11,14 @@ import {
   type CompanySettingsFormValues,
 } from "@/lib/validations/company-settings";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Building2, CheckCircle2, Globe2, Mail, Share2 } from "lucide-react";
+import {
+  Building2,
+  CheckCircle2,
+  Globe2,
+  Mail,
+  Share2,
+  Upload,
+} from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -29,6 +36,43 @@ const TIMEZONE_OPTIONS = [
 ];
 
 type SubmitStatus = "idle" | "success" | "error";
+
+function LogoUploadPlaceholder() {
+  return (
+    <div className="sm:col-span-2">
+      <p
+        id="logo-label"
+        className="mb-2 block text-sm font-medium text-text-secondary"
+      >
+        Company logo
+      </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div
+          role="img"
+          aria-label="Company logo placeholder — no logo uploaded"
+          className="flex size-20 shrink-0 items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-border bg-card/50"
+        >
+          <Building2 className="size-8 text-text-muted" aria-hidden="true" />
+        </div>
+        <div className="space-y-2">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            disabled
+            aria-describedby="logo-hint"
+          >
+            <Upload className="size-3.5" aria-hidden="true" />
+            Upload logo
+          </Button>
+          <p id="logo-hint" className="text-xs text-text-muted">
+            PNG, SVG, or WebP · Max 2 MB · Requires backend integration
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function CompanySettingsForm() {
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle");
@@ -68,6 +112,8 @@ export function CompanySettingsForm() {
         title="General Information"
         description="Core details that appear across your marketing site and admin dashboard."
       >
+        <LogoUploadPlaceholder />
+
         <FormField
           id="companyName"
           label="Company name"
@@ -359,9 +405,7 @@ export function CompanySettingsForm() {
             </p>
           ) : (
             <p className="text-sm text-text-muted">
-              {isDirty
-                ? "You have unsaved changes."
-                : "All changes are saved."}
+              {isDirty ? "You have unsaved changes." : "All changes are saved."}
             </p>
           )}
         </div>
@@ -399,7 +443,8 @@ export function CompanySettingsFormHeader() {
       </h1>
       <p className="mt-3 max-w-2xl text-base text-text-secondary">
         Manage your agency&apos;s public profile, contact information, and
-        social presence. Changes here will reflect across your marketing website.
+        social presence. Changes here will reflect across your marketing
+        website.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-4 text-sm text-text-muted">

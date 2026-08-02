@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils/cn";
-import type { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 
 interface FormFieldProps {
   id: string;
@@ -24,9 +24,22 @@ export function FormField({
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
+  // Inject aria-describedby directly onto the form control so screen readers
+  // announce hints and errors when the user focuses the input.
+  const enhancedChild =
+    React.isValidElement(children) && describedBy
+      ? React.cloneElement(
+          children as React.ReactElement<{ "aria-describedby"?: string }>,
+          { "aria-describedby": describedBy },
+        )
+      : children;
+
   return (
     <div className={cn("space-y-2", className)}>
-      <label htmlFor={id} className="block text-sm font-medium text-text-secondary">
+      <label
+        htmlFor={id}
+        className="block text-sm font-medium text-text-secondary"
+      >
         {label}
         {required ? (
           <span className="ml-1 text-danger" aria-hidden="true">
@@ -34,9 +47,7 @@ export function FormField({
           </span>
         ) : null}
       </label>
-      <div aria-describedby={describedBy}>
-        {children}
-      </div>
+      {enhancedChild}
       {hint && !error ? (
         <p id={hintId} className="text-xs text-text-muted">
           {hint}

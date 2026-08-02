@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-:root {
+/* Dark theme — default; also applied explicitly with [data-theme="dark"] */
+:root,
+[data-theme="dark"] {
   --background: #050608;
   --foreground: #ffffff;
   --surface: #0d1117;
@@ -23,6 +25,39 @@
   --radius-input: 16px;
   --radius-card: 22px;
   --radius-button: 14px;
+}
+
+/* Light theme — applied when the OS prefers light, or explicitly with [data-theme="light"] */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #f9fafb;
+    --foreground: #0f172a;
+    --surface: #f1f5f9;
+    --card: #ffffff;
+    --card-elevated: #f8fafc;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border: rgba(0, 0, 0, 0.10);
+    --divider: rgba(0, 0, 0, 0.06);
+    --glass: rgba(59, 168, 245, 0.06);
+    --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 20px 60px rgba(59, 168, 245, 0.12);
+  }
+}
+
+[data-theme="light"] {
+  --background: #f9fafb;
+  --foreground: #0f172a;
+  --surface: #f1f5f9;
+  --card: #ffffff;
+  --card-elevated: #f8fafc;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: rgba(0, 0, 0, 0.10);
+  --divider: rgba(0, 0, 0, 0.06);
+  --glass: rgba(59, 168, 245, 0.06);
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 60px rgba(59, 168, 245, 0.12);
 }
 
 @theme inline {
